@@ -24,9 +24,47 @@
         echo $res; 
     ?>
     <h2>задача3</h2>
-    <p></p>
+    <p>$num = [69, 14, 22, 42, 10]</p>
     <?php 
-        
+        $num = [69, 14, 22, 42, 10];
+        // поиск ключей мин. и макс. значений.//
+        $minKey = array_search(min($num), $num);
+        $maxKey = array_search(max($num), $num);
+        $num = array_replace($num, [$minKey => $num[$maxKey], $maxKey => $num[$minKey]]); //Функция array_replace() создаёт новый массив, в которой записывает элементы для каждого ключа каждого входного массива.//
+        print_r($num);
+    ?>
+    <h2>задача4</h2>
+    <p>$num4 = [69, 0, 22, 42, 0, 0]</p>
+    <?php 
+        $num4 = [69, 0, 22, 42, 0, 0];
+        $zero = array_keys($num4, 0, true); //Функция array_keys() возвращает числовые и строковые ключи массива array.//
+        print_r($zero);
+    ?>
+    <h2>задача5</h2>
+    <p>$num = [69, 0, 22, 42, 0, 0]</p>
+    <?php 
+        $num = [69, 0, 22, 42, 0, 0];
+        //c помощью array_diff удоляем из массива всё что совпадает с массивом [0] //
+        $num = array_values(array_diff($num, [0]));
+        print_r($num);
+    ?>
+    <h2>задача6</h2>
+    <p>$num6 = [0 => 69, 2 => 22, 3 => 42]</p>
+    <?php 
+        $num6 = [0 => 69, 2 => 22, 3 => 42];
+        $res = array_values($num6); //Функция array_values() возвращает значения массива array и индексирует массив с результатами целочисленными ключами.//
+        print_r($res);
+    ?>
+    <h2>задача7</h2>
+    <p>$num = [69, 14, 22, 42, 10]</p>
+    <?php 
+        $num = [69, 14, 22, 42, 10];
+        function odd($num) {
+            return $num % 2 !== 0;
+        }
+        $oddNums = array_filter($num, 'odd'); //Функция перебирает массив array и передаёт каждое значение в callback-функцию. Текущее значение массива array копируется в массив (array) с результатами, если callback-функция возвращает true.//
+        $res = (count($oddNums) / count($num)) * 100; //count($oddNums) -- считает кол-во отобранных чисел, count($num) -- считает кол во символов в массиве//
+        echo $res . '%'; // 50%
     ?>
 </body>
 </html>
