@@ -45,7 +45,7 @@
     <?php 
         $num = [69, 0, 22, 42, 0, 0];
         //c помощью array_diff удоляем из массива всё что совпадает с массивом [0] //
-        $num = array_values(array_diff($num, [0]));
+        $num = array_values(array_diff($num, [0]));  
         print_r($num);
     ?>
     <h2>задача6</h2>
