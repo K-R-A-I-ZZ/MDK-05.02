@@ -142,7 +142,7 @@
     <?php 
         if(isset($_GET['product_name']) && $_GET['product_name'] !== '') {
              $search = $_GET['product_name'];
-             $matched = array_filter($product, function ($item) use ($search) {return $item['name'] === $search;});
+             //$matched = array_filter($product, function ($item) use ($search) {return $item['name'] === $search;});
         }
     ?>
     </body>
